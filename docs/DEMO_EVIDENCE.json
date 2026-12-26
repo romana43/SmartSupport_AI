@@ -1,0 +1,298 @@
+{
+  "approval": {
+    "initial_state": "awaiting_approval",
+    "initial_interrupt": [
+      {
+        "kind": "human_approval",
+        "instruction": "Review this exact simulated refund.",
+        "order_id": "1001",
+        "product": "Wireless headphones",
+        "amount_pkr": 5000,
+        "policy_reason": "Reported 4 days after delivery; damaged items are eligible within 7 days (inclusive)."
+      }
+    ],
+    "final_outcome": "refunded",
+    "policy": {
+      "version": "demo-v1",
+      "age_days": 4,
+      "options": [
+        "refund",
+        "replacement"
+      ],
+      "refund_eligible": true,
+      "reason": "Reported 4 days after delivery; damaged items are eligible within 7 days (inclusive)."
+    },
+    "events": [
+      {
+        "agent": "Supervisor",
+        "detail": "Complaint: damaged; requested remedy: refund. Offline phrase-based classification; uncertain requests are clarified."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Order Agent"
+      },
+      {
+        "agent": "Order Agent",
+        "detail": "Verified order #1001: Wireless headphones, PKR 5,000."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Policy Agent"
+      },
+      {
+        "agent": "Policy Agent",
+        "detail": "Reported 4 days after delivery; damaged items are eligible within 7 days (inclusive). Available remedies: refund, replacement (policy demo-v1)."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Resolution Agent"
+      },
+      {
+        "agent": "Resolution Agent",
+        "detail": "Prepare a refund and request human approval."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Human Approval"
+      },
+      {
+        "agent": "Human Reviewer",
+        "detail": "Approved exact simulated refund."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Refund Tool"
+      },
+      {
+        "agent": "Refund Tool",
+        "detail": "Simulated PKR 5,000; receipt SIM-62C9D00EEA06."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Communication Agent"
+      },
+      {
+        "agent": "Communication Agent",
+        "detail": "Prepared and recorded simulated final email: Refund confirmation \u2014 #1001."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Finish"
+      },
+      {
+        "agent": "Workflow",
+        "detail": "Completed: refunded."
+      }
+    ],
+    "refund_records": [
+      {
+        "thread_id": "62c9d00eea064c47990a93f910a69048",
+        "order_id": "1001",
+        "amount_pkr": 5000,
+        "receipt": "SIM-62C9D00EEA06",
+        "created_at": "2026-12-24T15:03:08.981295+00:00"
+      }
+    ],
+    "emails": [
+      {
+        "thread_id": "62c9d00eea064c47990a93f910a69048",
+        "kind": "final",
+        "recipient": "ali@example.com",
+        "subject": "Refund confirmation \u2014 #1001",
+        "body": "Dear Ali (Demo),\n\nThank you for contacting our support team. We are here to help.\n\nYour refund request was approved. A simulated refund of PKR 5,000 was recorded. Reference: SIM-62C9D00EEA06. No real funds were transferred.\n\nKind regards,\nSmartSupport Demo Team",
+        "created_at": "2026-12-24T15:03:08.983137+00:00"
+      }
+    ]
+  },
+  "clarification_then_rejection": {
+    "initial_state": "awaiting_customer",
+    "initial_interrupt": [
+      {
+        "kind": "customer_choice",
+        "instruction": "Simulate the customer's selection of an eligible remedy.",
+        "options": [
+          "refund",
+          "replacement",
+          "cancel"
+        ]
+      }
+    ],
+    "final_outcome": "rejected",
+    "policy": {
+      "version": "demo-v1",
+      "age_days": 4,
+      "options": [
+        "refund",
+        "replacement"
+      ],
+      "refund_eligible": true,
+      "reason": "Reported 4 days after delivery; damaged items are eligible within 7 days (inclusive)."
+    },
+    "events": [
+      {
+        "agent": "Supervisor",
+        "detail": "Complaint: damaged; requested remedy: unspecified. Offline phrase-based classification; uncertain requests are clarified."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Order Agent"
+      },
+      {
+        "agent": "Order Agent",
+        "detail": "Verified order #1001: Wireless headphones, PKR 5,000."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Policy Agent"
+      },
+      {
+        "agent": "Policy Agent",
+        "detail": "Reported 4 days after delivery; damaged items are eligible within 7 days (inclusive). Available remedies: refund, replacement (policy demo-v1)."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Resolution Agent"
+      },
+      {
+        "agent": "Resolution Agent",
+        "detail": "Customer has not chosen a remedy. Ask which eligible solution they prefer."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Communication Agent"
+      },
+      {
+        "agent": "Communication Agent",
+        "detail": "Prepared and recorded simulated clarification email: Choose a resolution \u2014 #1001."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Customer Choice"
+      },
+      {
+        "agent": "Customer",
+        "detail": "Selected refund."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Resolution Agent"
+      },
+      {
+        "agent": "Resolution Agent",
+        "detail": "Prepare a refund and request human approval."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Human Approval"
+      },
+      {
+        "agent": "Human Reviewer",
+        "detail": "Rejected: Additional proof of damage is required."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Communication Agent"
+      },
+      {
+        "agent": "Communication Agent",
+        "detail": "Prepared and recorded simulated final email: Refund request update \u2014 #1001."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Finish"
+      },
+      {
+        "agent": "Workflow",
+        "detail": "Completed: rejected."
+      }
+    ],
+    "refund_records": [],
+    "emails": [
+      {
+        "thread_id": "16980cdff4054f2b8e80dd2ae65ce208",
+        "kind": "clarification",
+        "recipient": "ali@example.com",
+        "subject": "Choose a resolution \u2014 #1001",
+        "body": "Dear Ali (Demo),\n\nThank you for contacting our support team. We are here to help.\n\nAvailable options: refund, replacement. Please tell us which solution you prefer. No refund has been processed.\n\nKind regards,\nSmartSupport Demo Team",
+        "created_at": "2026-12-24T15:03:09.035315+00:00"
+      },
+      {
+        "thread_id": "16980cdff4054f2b8e80dd2ae65ce208",
+        "kind": "final",
+        "recipient": "ali@example.com",
+        "subject": "Refund request update \u2014 #1001",
+        "body": "Dear Ali (Demo),\n\nThank you for contacting our support team. We are here to help.\n\nYour refund request was not approved. Reviewer reason: Additional proof of damage is required.. No refund was processed. Please contact support if you wish to discuss the decision.\n\nKind regards,\nSmartSupport Demo Team",
+        "created_at": "2026-12-24T15:03:09.183007+00:00"
+      }
+    ]
+  },
+  "policy_ineligible": {
+    "initial_state": "completed",
+    "initial_interrupt": [],
+    "final_outcome": "ineligible",
+    "policy": {
+      "version": "demo-v1",
+      "age_days": 10,
+      "options": [],
+      "refund_eligible": false,
+      "reason": "Reported after 10 days; damaged-item refund/replacement window is 7 days."
+    },
+    "events": [
+      {
+        "agent": "Supervisor",
+        "detail": "Complaint: damaged; requested remedy: refund. Offline phrase-based classification; uncertain requests are clarified."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Order Agent"
+      },
+      {
+        "agent": "Order Agent",
+        "detail": "Verified order #1002: Bluetooth speaker, PKR 8,500."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Policy Agent"
+      },
+      {
+        "agent": "Policy Agent",
+        "detail": "Reported after 10 days; damaged-item refund/replacement window is 7 days. Available remedies: none (policy demo-v1)."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Resolution Agent"
+      },
+      {
+        "agent": "Resolution Agent",
+        "detail": "Reported after 10 days; damaged-item refund/replacement window is 7 days. Contact support for review."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Communication Agent"
+      },
+      {
+        "agent": "Communication Agent",
+        "detail": "Prepared and recorded simulated final email: Policy decision \u2014 #1002."
+      },
+      {
+        "agent": "Supervisor",
+        "detail": "Deterministic demo route \u2192 Finish"
+      },
+      {
+        "agent": "Workflow",
+        "detail": "Completed: ineligible."
+      }
+    ],
+    "refund_records": [],
+    "emails": [
+      {
+        "thread_id": "39d087a252c8413f81edb93140af9651",
+        "kind": "final",
+        "recipient": "sara@example.com",
+        "subject": "Policy decision \u2014 #1002",
+        "body": "Dear Sara (Demo),\n\nThank you for contacting our support team. We are here to help.\n\nThe requested resolution is not eligible under the demo policy. Reported after 10 days; damaged-item refund/replacement window is 7 days. Please contact support for further review. No refund was processed.\n\nKind regards,\nSmartSupport Demo Team",
+        "created_at": "2026-12-24T15:03:09.244433+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"order_id":"1001","customer":"Ali (Demo)","email":"ali@example.com","product":"Wireless headphones","amount_pkr":5000,"delivered":"2026-12-20","unused":false,"warranty_days":90},
+  {"order_id":"1002","customer":"Sara (Demo)","email":"sara@example.com","product":"Bluetooth speaker","amount_pkr":8500,"delivered":"2026-12-14","unused":false,"warranty_days":90},
+  {"order_id":"1003","customer":"Hassan (Demo)","email":"hassan@example.com","product":"USB keyboard","amount_pkr":3500,"delivered":"2026-12-21","unused":true,"warranty_days":90},
+  {"order_id":"1004","customer":"Ayesha (Demo)","email":"ayesha@example.com","product":"Desk lamp","amount_pkr":4200,"delivered":"2026-12-10","unused":true,"warranty_days":90},
+  {"order_id":"1005","customer":"Omar (Demo)","email":"omar@example.com","product":"Computer mouse","amount_pkr":2200,"delivered":"2026-11-24","unused":false,"warranty_days":90},
+  {"order_id":"1006","customer":"Zain (Demo)","email":"zain@example.com","product":"Travel bag","amount_pkr":6200,"delivered":"2026-12-15","unused":false,"warranty_days":0}
+]

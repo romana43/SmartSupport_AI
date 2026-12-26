@@ -1,0 +1,2 @@
+# Handoff to future coding assistant
+Inspect current source and README, PRODUCT.md, ARCHITECTURE.md and ACCEPTANCE.md. Read AGENTS.md. Establish test baseline before any change. First provide findings and a bounded plan without edits; then after authorization implement and verify. Preserve deterministic policy, real interrupts, exact reviewed refund amount, idempotency, and simulated effects. Report changed files, tests/results, limitations and deployment status.
